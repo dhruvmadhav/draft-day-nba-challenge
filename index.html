@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+    
+<!--Document MetaData, Importing a google font called 'Fredoka', external stylesheet link, and the connection to Javascript and CSS. From - https://www.geeksforgeeks.org/html/how-to-import-google-fonts-in-html/ also the download was found here - https://fonts.google.com/specimen/Fredoka-->
+    
+	<head>
+		<meta charset="utf-8">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap" rel="stylesheet">
+		<link rel="stylesheet" href="index.css">
+		<title>Draft Day - The NBA Daily Challenge!!!</title>
+        <script src = "index.js"></script>
+	</head>
+	<body> 
+        
+<!--The Start Page (Home Screen) container that is first shown when the game loads and through various other functions.-->
+        
+        <div id = "homeScreen">
+            <h1 style="font-size: 100px;">Draft TIME...</h1>
+            <p style="color: #382817; text-align: center; margin: 20px 100px;">Time to test your NBA knowledge</p>
+            <p style="color: #0A1F16; text-align: center; margin: 20px 200px">Guess the mystery athlete from 3 random clues before time runs OUT!</p>
+            <p style="color: #525252; text-align: center; margin: 20px 300px">Are you ready to play?</p>
+            
+<!-- The Start Game button that clears the instructions, hides the initial homepage, and displays the main screen for the game -->
+            
+            <button id = "startButton" onclick ="document.getElementById('homeScreen').style.display='none';
+                document.getElementById('actualGame').style.display='block';">Start Game</button>
+            
+<!--The Directions button that calls turnOnDirections() in order to toggle the instructions on and off.-->
+            
+            <button class="instructions" onclick="turnOnDirections()">Directions</button>
+
+            <p id="intro" style="font-size: 20px; color: black;"></p>
+
+        </div>
+        
+<!--The Main Gameplay container, which is hidden until the Start Game is clicked.-->
+        
+        <div id = "actualGame" style = "display: none;">
+            
+<!--The top navigation bar, holding the game title, Home page reset button, live scorebox, hoop logo, and the countdown timer with the start button-->
+            
+        <div class = "top-line">
+            <h1>Draft Day!</h1>
+            <button id = "returnButton" onclick ="clearInterval(timerInterval); quitGame();">Home Page</button>  
+            
+<!--The Live Scoreboard , that tracks the current question number, drafted count, and live average player rating, and displays it to the screen-->            
+            <div id = "scorebox">
+                <p>Question: <span id="questionNum">1</span>/6</p>
+                <p>Drafted: <span id = "draftCount">0</span>/3</p>
+                <p>Avg Score: <span id = "liveAVGscore">0</span></p>
+            </div>
+
+<!--The Countdown Timer is displayed, which starts at 90 seconds, along with the start button to begin the round-->
+            
+            <div class = "timerspot"> 
+            <p id= "timer">Time left: <span id = "numtime">90</span>s</p>        
+            <button id = "beginTimerbutton" onclick = "startTimer()">Start</button>
+        </div>
+            <img src = "hoop.jpg" id = "hoopImage" alt = "basketball hoop">
+        </div>
+
+        <hr>
+
+<!--The main game display layout, which has a two column split with the clues on the left and the drafted roster on the right-->
+            
+        <div class = "page-layout">
+            <hr class="vertical-hr">
+
+            <div class = "Courtside">
+                <h2>Guess the Mystery player!</h2>
+                <img src = "player.png" id = "playerImage" alt = "Mystery player">
+
+<!--Displays 3 randomly selected clues for the current mystery NBA athlete-->
+                
+                <div id = "cluesbox">
+                    <p id ="clue1">Clue 1:</p>
+                    <p id ="clue2">Clue 2:</p>
+                    <p id ="clue3">Clue 3:</p>
+                </div>
+                
+<!--Four Multiple Choice buttons that display four randomly selcted NBA Athletes and a green submit button in order for the user to lock their choice in-->
+                <div id = "Mcqs">
+                    <button class = "ChoiceButtons" id = "choice0" onclick = "selectChoice(this)">Option 1</button>
+                    <button class = "ChoiceButtons" id = "choice1" onclick = "selectChoice(this)">Option 2</button>
+                    <button class = "ChoiceButtons" id = "choice2" onclick = "selectChoice(this)">Option 3</button>
+                    <button class = "ChoiceButtons" id = "choice3" onclick = "selectChoice(this)">Option 4</button>
+                    <button id = "SubmitBtn" class="SubmitButton" onclick="checkAnswer()">Submit here!</button>
+                </div>
+                <p id = "successful" style = "font-size: 23px; font-weight: bold; color: black; margin-left: 350px; margin-top: 25px;"></p>
+                
+<!--The Draft and Skip buttons that are only unlocked once a player has guessed the mystery athlete correctly.-->
+                
+                <div class = "actionButtons">
+                    <button id = "draft" onclick = "draftPlayer()">Draft</button>
+                    <button id = "skip"  onclick = "skipPlayer()">Skip</button>
+                </div>
+            </div>
+            
+<!-- The sidebar display of the user's drafted roster-->     
+            
+            <div id = "rosterSide">
+                <h3>Your Roster</h3>
+                <ul id = "draftedList"></ul>
+            </div>        
+        </div>
+      </div> 
+        
+<!--The game over popup modal shwoing the user's final score with two option buttons, Play Again and Quit.-->
+        
+      <div id = "gameOverModal">
+        <div class = "modal-card">
+            <h2>Game Over!</h2>
+            <p id = "modalSummary">You drafted 0/3 players.</p>
+            <p class = "modal-score">Final Score: <span id = "modalFinalScore">0</span></p>
+            <div class = "modal-buttons">
+                <button onclick = "playAgain()">Play Again</button>
+                <button onclick = "quitGame()">Quit</button>
+            </div>
+        </div>
+      </div>
+	</body>
+</html>

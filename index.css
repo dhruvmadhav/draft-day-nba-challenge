@@ -1,0 +1,442 @@
+
+h2 
+{ 
+    text-align: center;
+    display: block;
+    color: #D2691E;
+    padding-right: 220px;
+    font-size: 2.4em;
+    font-weight: 100;
+    margin: 10px auto 15px auto;
+}
+
+/*Rotates and stercthes a horizontal element vertically in order to divide the gameplay into seperate pieces*/
+
+.vertical-hr 
+{
+    position: absolute;
+    top: 148px;
+    right:260px;
+    border: none;
+    width: 6px;
+    height: 75vh;
+    margin: 0;
+    background-color: #D2691E;
+    border-radius: 999px;
+    z-index: 5;
+}
+
+/*Sets the fredoka font across the page and applies a duagonal linear gradient background in an orange tint, from - https://www.w3schools.com/css/css3_gradients.asp*/
+
+body 
+{
+    min-height: 100vh;
+    background: linear-gradient(180deg, #F5EBE0 75%, #D5BDAD 100%);
+    background-attachment: fixed;
+    font-family: 'Fredoka', sans-serif;
+    padding: 15px 20px;
+    box-sizing: border-box;
+}
+
+.SubmitButton {
+    background-color: #04AA6D;
+    color: white;
+    font-size: 15px;
+    padding: 12px;
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 4px 0 #382817;
+    cursor: pointer;
+}
+  
+.SubmitButton:hover
+{
+    transform: scale(1.1);
+}
+
+#Mcqs 
+{
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    padding-top: 85px;
+    padding-right: 260px;
+    margin: 0 0 25px 0;
+}
+
+#cluesbox 
+{
+    color: #D2691E;
+    font-size: 2em;
+    font-weight: 100;
+    margin: 15px 0 15px 250px;
+}
+
+.ChoiceButtons
+{
+    background-color: #D2691E;
+    color: #ffffff;
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 4px 0 #382817;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+  
+}
+
+.ChoiceButtons:hover
+{
+    transform: scale(1.1);
+}
+
+
+.timerspot
+{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position:static;
+    text-align:right;
+}
+
+#timer 
+{
+    display: inline-block;
+    color: #D2691E;
+    font-size: 38px;
+    font-weight: bold;
+    vertical-align:middle;
+    margin-right: 10px;
+    margin-top: 0px;
+}
+
+
+#beginTimerbutton 
+{
+    background-color: #D2691E;
+    color: #ffffff;
+    border:none;
+    border-radius: 14px;
+    box-shadow: 0 4px 0 #382817;
+    padding: 12px 24px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#beginTimerbutton:hover
+{
+    transform: scale(1.1);
+}
+
+/*The player image graphic in the roster sidebar, while using mix-blend-mode to remove the white background. From - https://www.w3schools.com/cssref/pr_mix-blend-mode.php, image is from - https://www.onlygfx.com/19-basketball-player-silhouette-png-transparent/*/
+
+#playerImage 
+{
+    position: absolute;
+    width: 135px;
+    height: auto;
+    top: 165px;
+    right: 60px;
+    vertical-align: middle;
+    mix-blend-mode: multiply;
+}
+
+/*The basketball hoop graphic in the top right corner, while using mix-blend-mode to blend the white background. From - https://www.w3schools.com/cssref/pr_mix-blend-mode.php, Image is from - https://www.magnific.com/free-photos-vectors/basketball-hoop-png*/
+
+#hoopImage  
+{
+    display: inline-block;
+    width: 80px;
+    height: auto;
+    margin: 0px 0px;
+    mix-blend-mode: multiply;
+}
+
+#draft
+{
+    background-color: #D2691E;
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: 300;
+    cursor: pointer;
+    border-radius: 14px;
+    box-shadow: 0 4px 0 #382817;
+}
+
+#draft:hover
+{
+    transform: scale(1.1);
+}
+
+#skip
+{
+    background-color: #D2691E;
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: 300;
+    cursor: pointer;
+    border-radius: 14px;
+    box-shadow: 0 4px 0 #382817;
+}
+
+#skip:hover
+{
+    transform: scale(1.1);
+}
+
+/*The styling and hover zoom effect below for the top bar return to home page button. Also uses a box shadow effect, From - https://www.w3schools.com/cssref/css3_pr_box-shadow.php*/
+
+#returnButton
+{
+    display:inline-block;
+    vertical-align:top;
+    background-color: #D2691E;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 0;
+    border-radius: 14px;
+    box-shadow: 0 4px 0 #382817;
+    padding: 12px 24px;
+    border: none;
+}
+
+#returnButton:hover
+{
+    transform: scale(1.1);
+}
+
+#homeScreen
+{
+    text-align: center;
+}
+
+/*Uses position fixed in order to pin the live scoreboard to the left side of the screen, so it remains visible to the player at constant, from - https://www.w3schools.com/css/css_positioning_fixed_absolute.asp*/
+
+#scorebox 
+{
+    position: fixed;
+    top: 300px;
+    left: 20px;
+    background-color: #C4A484;
+    border: 3px solid #D2691E;
+    border-radius: 10px;
+    padding: 8px 16px;
+    color: #382817;
+    font-weight: bold;
+    z-index: 10;
+}
+
+#rosterSide 
+{
+    position: absolute;
+    top:500px;
+    right:22px;
+    width: 220px;
+    min-height: 155px;
+    background-color: rgba(196,164,132,0.35);
+    border: 3px solid #D2691E;
+    border-radius: 14px;
+    padding: 10px;
+    color: #382817;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+#rosterSide h3 
+{
+    color: #D2691E;
+    font-size: 1.5em;
+    margin-bottom: 10px;
+}
+
+#draftedList
+{
+    list-style-type: none;
+    padding: 0;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+#draftedList li
+{
+    background-color: #C4A484;
+    border: 2px solid #D2691E;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 10px;
+}
+
+/*The styling and positioning of the game title in the top navigation bar.*/
+
+.top-line h1
+{
+    display: inline-block;
+    vertical-align: middle;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 4.2em;
+    color: #D2691E;
+    text-shadow: 3px 3px 0px #382817;
+    margin: 0 0 5px 10px;
+    letter-spacing: 2px;
+}
+
+/*The horizontal orange divider that seperates the top navigation bar from the main gameplay area.*/
+
+hr
+{
+    border: none;
+    height: 6px;
+    background-color: #D2691E;
+    border-radius: 999px;
+    margin: 5px 0 10px 0;
+    width: 100%;
+}
+
+.actionButtons
+{
+    display: flex;
+    justify-content: center;
+    gap: 150px;
+    margin-top: 100px;
+    padding-right: 260px;
+}
+
+/*The flex header containing the title, home button, timer, and hoop logo. From - https://www.w3schools.com/css/css_positioning_fixed_absolute.asp*/
+
+.top-line 
+{
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 15px;
+}
+
+/*Full-screen fixed dark overlay that uses flexbox in order to center the Game Over pop up card over the entire game, from - https://www.w3schools.com/js/js_project_modal_popup.asp*/
+
+#gameOverModal
+{
+    display: none;
+    position: fixed;
+    top: 0;
+    left:0;
+    border: none;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(56, 40, 23, 0.55);
+    align-items: center;
+    z-index: 100;
+    justify-content: center;
+}
+
+.modal-card  
+{
+    background: linear-gradient(180deg, #F5EBE0 75%, #D5BDAD 100%);
+    border: 4px solid #D2691E;
+    border-radius: 22px;
+    padding: 30px 45px;
+    text-align: center;
+    box-shadow: 0 8px 0 #382817;
+    color: #382817;
+    min-width: 320px;
+}
+
+.modal-card h2
+{
+    color: #D2691E;
+    font-size: 3em;
+    text-shadow: 2px 2px 0px #382817;
+    margin: 0 0 15px 0;
+    padding: 0;
+}
+
+.modal-card p
+{
+    font-size: 1.4em;
+    font-weight: 600;
+    margin: 0 0 15px 0;
+}
+
+.modal-score
+{
+    font-size: 1.8em !important;
+    color: #D2691E;
+}
+
+.modal-buttons
+{
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.modal-buttons button
+{
+    background-color: #D2691E;
+    color: #ffffff;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    padding: 12px 26px;
+    border: none;
+    cursor: pointer;
+    border-radius: 14px;
+    box-shadow: 0 4px 0 #382817;
+}
+
+.modal-buttons button:hover
+{
+    transform: scale(1.1);
+}
+
+#startButton
+{
+    display:inline-block;
+    vertical-align:top;
+    background-color: #C07A52;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 0;
+    border-radius: 14px;
+    box-shadow: 0 4px 0 #382817;
+    padding: 12px 24px;
+    border: none;
+}
+
+#startButton:hover
+{
+    transform: scale(1.1);
+}
+
+.instructions
+{
+    display:inline-block;
+    vertical-align:top;
+    background-color: #C07A52;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 0;
+    border-radius: 14px;
+    box-shadow: 0 4px 0 #382817;
+    padding: 12px 24px;
+    border: none;
+}
+
+.instructions:hover
+{
+    transform: scale(1.1);
+}
+
+
+
+
+    
+    
